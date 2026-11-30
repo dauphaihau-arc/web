@@ -534,7 +534,7 @@ function productListResponse(items, requestUrl) {
 export function resolveFixtureRequest(method, requestUrl) {
   const { pathname, searchParams } = requestUrl;
 
-  if (pathname === '/health/ready') {
+  if (pathname === '/health/live') {
     return { status: 200, body: { status: 'ok' } };
   }
 

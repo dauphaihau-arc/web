@@ -23,7 +23,7 @@ const staticWebServer = {
 const ssrWebServers: NonNullable<PlaywrightTestConfig['webServer']> = [
   {
     command: 'node ./e2e/support/ssr-fixture-server.mjs',
-    url: `${fixtureBaseURL}/health/ready`,
+    url: `${fixtureBaseURL}/health/live`,
     timeout: 60_000,
     reuseExistingServer: false,
     env: { E2E_FIXTURE_PORT: String(fixturePort) },

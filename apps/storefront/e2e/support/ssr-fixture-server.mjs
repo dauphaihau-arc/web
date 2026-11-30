@@ -102,6 +102,6 @@ const server = createServer((request, response) => {
 });
 
 server.listen(PORT, HOST, () => {
-  // Playwright waits on /health/ready; this line is only for manual runs.
+  // Playwright waits on /health/live; this line is only for manual runs.
   console.info(`[ssr-fixture] listening on http://${HOST}:${PORT}`);
 });
