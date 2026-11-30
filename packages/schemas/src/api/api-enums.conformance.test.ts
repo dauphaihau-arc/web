@@ -83,6 +83,8 @@ const SPEC_ONLY_ENUMS: Record<string, string> = {
     'internal health-probe contract',
   'components.schemas.HealthComponentResponseDto.properties.status':
     'internal health-probe contract',
+  'components.schemas.HealthLiveResponseDto.properties.status':
+    'internal health-probe contract',
   // Single image upload asset kind accepted by the image pipeline.
   'components.schemas.IssueProductImageUploadDto.properties.asset_type':
     'single accepted image asset kind',

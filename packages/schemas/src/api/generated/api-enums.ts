@@ -46,6 +46,7 @@ export const API_ENUM_VALUES = {
   "components.schemas.GenerateProductDescriptionDto.properties.who_made": ["i_did", "collective", "someone_else"],
   "components.schemas.HealthCheckResponseDto.properties.status": ["ok", "error"],
   "components.schemas.HealthComponentResponseDto.properties.status": ["ok", "error"],
+  "components.schemas.HealthLiveResponseDto.properties.status": ["ok"],
   "components.schemas.IssueProductImageUploadDto.properties.asset_type": ["original"],
   "components.schemas.LocationAddressRuleResponseDto.properties.control": ["text", "select", "tel"],
   "components.schemas.LocationAddressRuleResponseDto.properties.key": ["full_name", "address_1", "address_2", "city", "subdivision", "zip", "phone"],

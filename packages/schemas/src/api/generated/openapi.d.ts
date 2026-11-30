@@ -62,6 +62,13 @@ export interface paths {
     /** Stream current user events over SSE */
     get: operations["MeEvents_stream"];
   };
+  "/health/live": {
+    /**
+     * Check service liveness
+     * @description Answers from the running process without checking dependencies. Safe for browser clients to call when waking a cold backend.
+     */
+    get: operations["Health_getLiveness"];
+  };
   "/health": {
     /**
      * Check service health
@@ -1121,6 +1128,12 @@ export interface components {
     };
     WebPushSubscriptionRemovalResponseDto: {
       removed: boolean;
+    };
+    HealthLiveResponseDto: {
+      /** @enum {string} */
+      status: "ok";
+      /** Format: date-time */
+      timestamp: string;
     };
     HealthComponentResponseDto: {
       /** @enum {string} */
@@ -5105,6 +5118,19 @@ export interface operations {
       500: {
         content: {
           "application/json": components["schemas"]["ApiErrorResponseDto"];
+        };
+      };
+    };
+  };
+  /**
+   * Check service liveness
+   * @description Answers from the running process without checking dependencies. Safe for browser clients to call when waking a cold backend.
+   */
+  Health_getLiveness: {
+    responses: {
+      200: {
+        content: {
+          "application/json": components["schemas"]["HealthLiveResponseDto"];
         };
       };
     };
