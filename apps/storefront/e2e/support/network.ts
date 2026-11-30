@@ -503,7 +503,7 @@ export async function installStorefrontApiMocks(
       return fulfillJSON(route, resolution);
     }
 
-    if (pathname.endsWith('/health/ready') && method === 'GET') {
+    if (pathname.endsWith('/health/live') && method === 'GET') {
       return fulfillJSON(route, { status: 'ok' });
     }
 

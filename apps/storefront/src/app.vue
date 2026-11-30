@@ -56,7 +56,7 @@ if (import.meta.client) {
       // their own — `refreshNuxtData` only covers Nuxt's own `useAsyncData`
       // keys. Without this, a recovered backend leaves the page on its empty
       // shell until the user reloads. Only errored queries are refetched: on a
-      // healthy load the readiness probe flips to `ready` after some queries
+      // healthy load the liveness probe flips to `ready` after some queries
       // have already succeeded, and refetching those would double every load.
       void queryClient.refetchQueries({
         type: 'active',

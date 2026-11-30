@@ -10,9 +10,12 @@ export type UseBackendStatusOptions = {
   stateKey?: string
 }
 
-const DEFAULT_READY_PATH = '/health/ready'
-const DEFAULT_PING_TIMEOUT_MS = 10000
-const DEFAULT_RETRY_DELAYS_MS = [1500, 2500, 4000, 6000]
+// Browser clients wake a cold backend, so the probe targets liveness: it
+// answers from the process without touching any dependency. Readiness stays an
+// orchestrator concern and is never called from a page.
+const DEFAULT_READY_PATH = '/health/live'
+const DEFAULT_PING_TIMEOUT_MS = 2500
+const DEFAULT_RETRY_DELAYS_MS = [1000, 2000, 4000]
 
 const wakeUpPromises = new Map<string, Promise<boolean>>()
 

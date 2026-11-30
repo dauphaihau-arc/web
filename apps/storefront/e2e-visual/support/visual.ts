@@ -58,7 +58,7 @@ export async function openVisualPage(
 
   // Only static assets are neutralised. fetch/xhr must still reach the API mocks
   // below, which match on path alone — the built app calls an absolute API host,
-  // so aborting every cross-origin request here would kill `/health/ready` and
+  // so aborting every cross-origin request here would kill `/health/live` and
   // leave the app behind its backend-wake-up overlay.
   const blockedResourceTypes: Record<string, true> = {
     font: true,

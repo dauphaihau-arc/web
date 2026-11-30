@@ -42,7 +42,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'node .output/server/index.mjs',
-    url: `http://127.0.0.1:${port}/health/ready`,
+    url: `http://127.0.0.1:${port}/`,
     reuseExistingServer: false,
     timeout: 120_000,
     env: {

@@ -35,7 +35,7 @@ E2E_MODE=ssr playwright test --config ./playwright.config.ts e2e/category/catego
 
 - `E2E_MODE=ssr` switches `playwright.config.ts` to the SSR web servers.
 - The fixture backend lives in `support/ssr-fixture-server.mjs` and is driven by
-  the fixture graph in `support/ssr-fixtures.mjs`; it serves `/health/ready` and
+  the fixture graph in `support/ssr-fixtures.mjs`; it serves `/health/live` and
   `/v1/**` to both the SSR renderer and the browser, and records every request
   (`/__fixture/requests`) so specs can assert what a page actually issued.
 - Requests outside the fixture contract are answered with 500 and recorded as
