@@ -1,8 +1,10 @@
 name: Contract update
 
 # Proposes a bump of the pinned `@dauphaihau-arc/api-spec` version after the api
-# repo publishes to GitHub Packages. Uses the repository token (no bot app):
-# the `contract` CI job already installs the package with the same credential.
+# repo publishes to GitHub Packages. Registry reads and pushes use the
+# repository token; the pull request is opened with a fine-grained PAT
+# (`CONTRACT_PR_TOKEN`) because the organization blocks `GITHUB_TOKEN` from
+# creating pull requests.
 # Never publishes, never merges, never touches the api repository.
 
 on:
@@ -180,7 +182,7 @@ jobs:
       - name: Open pull request
         if: steps.branch.outputs.exists == 'false'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.CONTRACT_PR_TOKEN }}
           REPOSITORY: ${{ github.repository }}
           BRANCH: ${{ steps.branch.outputs.name }}
           CONTRACT_VERSION: ${{ steps.resolve.outputs.latest }}
@@ -206,12 +208,12 @@ jobs:
               echo "### Contract $CONTRACT_VERSION"
               echo
               echo "Branch \`$BRANCH\` was pushed, but opening the pull request failed."
-              echo "Enable **Settings -> Actions -> General -> Workflow permissions ->"
-              echo "Allow GitHub Actions to create and approve pull requests**, then re-run"
+              echo "Check **CONTRACT_PR_TOKEN**: it needs \`Pull requests: write\` and"
+              echo "\`Contents: read\` on this repository, and it may have expired. Then re-run"
               echo "this workflow, or open the pull request from the branch manually."
             } >> "$GITHUB_STEP_SUMMARY"
 
-            echo "::error::Branch $BRANCH was pushed, but the pull request could not be created. Enable the repository setting Settings -> Actions -> General -> Workflow permissions -> 'Allow GitHub Actions to create and approve pull requests' and re-run."
+            echo "::error::Branch $BRANCH was pushed, but the pull request could not be created. Check that CONTRACT_PR_TOKEN has 'Pull requests: write' and 'Contents: read' on this repository and has not expired, then re-run."
             exit 1
           fi
 
@@ -222,17 +224,3 @@ jobs:
             echo "Pull request opened: $output"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Dispatch CI on the upgrade branch
-        if: steps.branch.outputs.exists == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: ${{ steps.branch.outputs.name }}
-        run: |
-          # Pulls created with GITHUB_TOKEN do not trigger `pull_request` runs, so
-          # dispatch CI explicitly on the branch. workflow_dispatch is exempt from
-          # that suppression, and ci.yml runs every job for it.
-          if gh workflow run ci.yml --ref "$BRANCH"; then
-            echo "Dispatched ci.yml on $BRANCH."
-          else
-            echo "::warning::Could not dispatch ci.yml on $BRANCH; run it from the Actions tab."
-          fi
