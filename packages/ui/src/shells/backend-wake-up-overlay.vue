@@ -2,10 +2,21 @@
 import Empty from '../patterns/empty.vue'
 import { ICON_NAME_BY_ALIAS } from '../foundation/app-icon.constants'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   isBackendPending: boolean
   isBackendError: boolean
-}>()
+  pendingTitle?: string
+  pendingDescription?: string
+  errorTitle?: string
+  errorDescription?: string
+  retryLabel?: string
+}>(), {
+  pendingTitle: 'Getting things ready',
+  pendingDescription: 'This can take a few seconds.',
+  errorTitle: 'We couldn’t connect',
+  errorDescription: 'Check your connection, then try again.',
+  retryLabel: 'Retry',
+})
 
 const emit = defineEmits<{
   retry: []
@@ -14,13 +25,11 @@ const emit = defineEmits<{
 const shouldShowRetryAction = computed(() => props.isBackendError && !props.isBackendPending)
 
 const title = computed(() =>
-  shouldShowRetryAction.value ? 'We couldn’t connect' : 'Getting things ready',
+  shouldShowRetryAction.value ? props.errorTitle : props.pendingTitle,
 )
 
 const description = computed(() =>
-  shouldShowRetryAction.value
-    ? 'Check your connection, then try again.'
-    : 'This can take a few seconds.',
+  shouldShowRetryAction.value ? props.errorDescription : props.pendingDescription,
 )
 </script>
 
@@ -45,7 +54,7 @@ const description = computed(() =>
           size="sm"
           @click="emit('retry')"
         >
-          Retry
+          {{ retryLabel }}
         </UButton>
       </template>
     </Empty>

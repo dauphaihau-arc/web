@@ -2,7 +2,12 @@
   "errors": {
     "generic": {
       "title": "Đã xảy ra lỗi",
-      "description": "Vui lòng thử lại sau giây lát."
+      "description": "Vui lòng thử lại sau giây lát.",
+      "wakePendingTitle": "Đang khởi động bản demo",
+      "wakePendingDescription": "Backend của bản demo chạy trên gói miễn phí nên lần truy cập đầu có thể mất khoảng một phút.",
+      "wakeErrorTitle": "Vẫn đang khởi động",
+      "wakeErrorDescription": "Backend của bản demo chưa khởi động xong. Vui lòng thử lại sau khoảng một phút.",
+      "wakeRetryLabel": "Thử lại"
     },
     "validation": {
       "required": "Trường này là bắt buộc",

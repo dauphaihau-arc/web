@@ -78,6 +78,11 @@ if (import.meta.client) {
       v-if="shouldShowBackendOverlay"
       :is-backend-pending="isPending"
       :is-backend-error="isError"
+      :pending-title="t('errors.generic.wakePendingTitle')"
+      :pending-description="t('errors.generic.wakePendingDescription')"
+      :error-title="t('errors.generic.wakeErrorTitle')"
+      :error-description="t('errors.generic.wakeErrorDescription')"
+      :retry-label="t('errors.generic.wakeRetryLabel')"
       @retry="retryBackend"
     />
 
