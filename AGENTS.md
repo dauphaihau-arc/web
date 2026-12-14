@@ -44,9 +44,12 @@ pnpm generate:api-types -- --check
   Installing the package needs `NODE_AUTH_TOKEN` with `read:packages` for the
   `dauphaihau-arc` scope (see `.npmrc`).
 - `.github/workflows/contract-update.yml` proposes contract upgrades. It runs
-  daily with the repository `GITHUB_TOKEN` (no bot app), resolves the newest
-  stable published version, pins it exactly, regenerates the types, and opens a
-  PR titled `chore(deps): adopt contract <version>`. The `contract` CI job
+  daily with the repository `GITHUB_TOKEN` (no bot app), and is also dispatched
+  after stable API-spec publishes. It resolves the newest stable published
+  version, pins it exactly, regenerates the types, and opens a PR titled
+  `chore(deps): adopt contract <version>`. The API dispatch uses a
+  `WEB_CONTRACT_DISPATCH_TOKEN` secret; the daily schedule remains the fallback.
+  The `contract` CI job
   re-runs `pnpm generate:api-types -- --check` and the app jobs typecheck, lint
   and test. Prereleases are skipped; major bumps change generated types and
   need a review before merging. The workflow never merges or publishes.

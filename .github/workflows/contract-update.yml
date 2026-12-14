@@ -8,6 +8,8 @@ name: Contract update
 on:
   schedule:
     - cron: '17 4 * * *'
+  repository_dispatch:
+    types: [api-spec-published]
   workflow_dispatch:
 
 concurrency:
@@ -48,8 +50,18 @@ jobs:
           set -euo pipefail
 
           versions_file="$RUNNER_TEMP/api-spec-versions.json"
-          npm view "$CONTRACT_PACKAGE" versions --json \
-            --registry https://npm.pkg.github.com > "$versions_file"
+          for attempt in {1..6}; do
+            if npm view "$CONTRACT_PACKAGE" versions --json \
+              --registry https://npm.pkg.github.com > "$versions_file"; then
+              break
+            fi
+            if [[ "$attempt" -eq 6 ]]; then
+              echo "::error::Could not resolve published contract versions after 6 attempts."
+              exit 1
+            fi
+            echo "Attempt $attempt: registry not ready; retrying in 10s."
+            sleep 10
+          done
 
           node ./scripts/check-contract-update.mjs check \
             --versions-file "$versions_file" \
