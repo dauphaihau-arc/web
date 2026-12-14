@@ -2,7 +2,12 @@
   "errors": {
     "generic": {
       "title": "Something went wrong",
-      "description": "Please try again in a moment."
+      "description": "Please try again in a moment.",
+      "wakePendingTitle": "Warming up the demo",
+      "wakePendingDescription": "The backend runs on a free tier, so the first visit can take about a minute.",
+      "wakeErrorTitle": "Still waking up",
+      "wakeErrorDescription": "The demo backend hasn't finished starting. Try again in a minute.",
+      "wakeRetryLabel": "Try again"
     },
     "validation": {
       "required": "This field is required",
