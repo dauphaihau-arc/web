@@ -23,7 +23,7 @@
     "start:storefront": "pnpm --filter @arc/storefront start",
     "start:seller": "pnpm --filter @arc/seller start",
     "start:admin": "pnpm --filter @arc/admin start",
-    "typecheck": "pnpm typecheck:packages && turbo typecheck --filter=@arc/seller --filter=@arc/admin --filter=@arc/storefront",
+    "typecheck": "turbo run typecheck --filter=@arc/seller --filter=@arc/admin --filter=@arc/storefront --filter='./packages/*'",
     "typecheck:packages": "pnpm -r --filter \"./packages/*\" typecheck",
     "typecheck:storefront": "pnpm --filter @arc/storefront typecheck",
     "typecheck:seller": "pnpm --filter @arc/seller typecheck",
