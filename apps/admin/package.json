@@ -16,8 +16,8 @@
     "test:nuxt": "vitest run --config ./vitest.config.ts",
     "test:nuxt:coverage": "vitest run --config ./vitest.config.ts --coverage",
     "test:coverage": "pnpm test:unit:coverage && pnpm test:nuxt:coverage",
-    "lint": "eslint --cache .",
-    "lint:fix": "eslint --cache --fix ."
+    "lint": "oxlint . && eslint --cache .",
+    "lint:fix": "oxlint --fix . && eslint --cache --fix ."
   },
   "dependencies": {
     "@arc/composables": "workspace:*",

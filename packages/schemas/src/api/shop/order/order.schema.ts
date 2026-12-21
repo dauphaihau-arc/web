@@ -183,9 +183,9 @@ export const shopOrderDetailResponseSchema = z.object({
 })
 
 export {
-  amendFulfillmentShipmentRequestSchema as amendFulfillmentShipmentRequestSchema,
-  prepareFulfillmentShipmentRequestSchema as prepareFulfillmentShipmentRequestSchema,
-  purchaseShipmentLabelRequestSchema as purchaseShipmentLabelRequestSchema,
-  reconcileOrderFulfillmentRequestSchema as reconcileOrderFulfillmentRequestSchema,
-  shipmentRatesRequestSchema as shipmentRatesRequestSchema,
+  amendFulfillmentShipmentRequestSchema,
+  prepareFulfillmentShipmentRequestSchema,
+  purchaseShipmentLabelRequestSchema,
+  reconcileOrderFulfillmentRequestSchema,
+  shipmentRatesRequestSchema,
 } from '../../fulfillment/fulfillment.schema'

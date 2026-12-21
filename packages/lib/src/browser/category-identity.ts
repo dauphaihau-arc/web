@@ -484,7 +484,7 @@ export function applyCategoryIdentityQueryPolicy(
   queryClient.setDefaultOptions({
     ...defaults,
     queries: {
-      ...(defaults.queries ?? {}),
+      ...defaults.queries,
       retry: shouldRetry,
       refetchOnWindowFocus: shouldRefetch,
       refetchOnReconnect: shouldRefetch,

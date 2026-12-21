@@ -119,7 +119,6 @@ function createTypeScriptFilesConfigs({ tailwindConfigPath, tsconfigRootDir } = 
       ...sharedLanguageOptions,
       parser: vueParser,
       parserOptions: {
-        ...sharedLanguageOptions.parserOptions,
         parser: tsParser,
         extraFileExtensions: ['.vue'],
         tsconfigRootDir,
@@ -145,6 +144,7 @@ function createTypeScriptFilesConfigs({ tailwindConfigPath, tsconfigRootDir } = 
 
 export async function createSharedConfig({
   stripNuxtPlugins = false,
+  ignoreScriptFiles = false,
   tailwindConfigPath,
   tsconfigRootDir,
 } = {}) {
@@ -155,6 +155,11 @@ export async function createSharedConfig({
     : baseConfig;
 
   return [
+    // JS/TS belongs to the fast Oxlint pass; ESLint only keeps .vue and the
+    // TS files that carry custom naming rules (re-included in createNuxtAppConfig).
+    ...(ignoreScriptFiles
+      ? [{ ignores: ['**/*.{js,mjs,cjs,jsx,ts,tsx}'] }]
+      : []),
     ...normalizedBaseConfig,
     ...createTypeScriptFilesConfigs({ tailwindConfigPath, tsconfigRootDir }),
     {
@@ -231,6 +236,7 @@ export async function createNuxtAppConfig(
   return withNuxt(
     ...(await createSharedConfig({
       stripNuxtPlugins: true,
+      ignoreScriptFiles: true,
       tailwindConfigPath,
       tsconfigRootDir,
     })),
@@ -239,5 +245,8 @@ export async function createNuxtAppConfig(
     ...createNuxtAppDefaultOverrides(),
     ...overrides,
     ignoresConfig,
+    ...(domainNamingConventionFiles?.length
+      ? [{ ignores: domainNamingConventionFiles.map((file) => `!${file}`) }]
+      : []),
   );
 }

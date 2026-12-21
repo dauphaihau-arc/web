@@ -1,0 +1,722 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "import",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.nuxt/**",
+    "**/.output/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/.turbo/**",
+    "**/.pnpm-store/**",
+    "**/*.vue",
+    "**/*.d.ts",
+    "**/*.config.js",
+    "**/*.config.ts",
+    "**/*.config.mjs",
+    "**/.agents/**",
+    "**/.conversation/**",
+    "**/.idea/**",
+    "**/.lighthouseci/**",
+    "**/fixtures/**",
+    "**/packages/schemas/src/api/generated/**"
+  ],
+  "rules": {
+    "no-useless-rename": "warn",
+    "unicorn/no-useless-fallback-in-spread": "warn",
+    "unicorn/no-useless-spread": "warn",
+    "unicorn/no-empty-file": "off"
+  },
+  "jsPlugins": [
+    "@stylistic/eslint-plugin",
+    "eslint-plugin-check-file"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "apps/**/*.{js,mjs,cjs,jsx,ts,tsx}"
+      ],
+      "rules": {
+        "@stylistic/array-bracket-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/arrow-parens": [
+          "error",
+          "as-needed",
+          {
+            "requireForBlockBody": true
+          }
+        ],
+        "@stylistic/arrow-spacing": [
+          "error",
+          {
+            "before": true,
+            "after": true
+          }
+        ],
+        "@stylistic/block-spacing": [
+          "error",
+          "always"
+        ],
+        "@stylistic/brace-style": [
+          "error",
+          "stroustrup",
+          {
+            "allowSingleLine": true
+          }
+        ],
+        "@stylistic/comma-dangle": [
+          "error",
+          "always-multiline"
+        ],
+        "@stylistic/comma-spacing": [
+          "error",
+          {
+            "before": false,
+            "after": true
+          }
+        ],
+        "@stylistic/comma-style": [
+          "error",
+          "last"
+        ],
+        "@stylistic/computed-property-spacing": [
+          "error",
+          "never",
+          {
+            "enforceForClassMembers": true
+          }
+        ],
+        "@stylistic/dot-location": [
+          "error",
+          "property"
+        ],
+        "@stylistic/eol-last": [
+          "error",
+          "always"
+        ],
+        "@stylistic/generator-star-spacing": [
+          "error",
+          {
+            "before": false,
+            "after": true
+          }
+        ],
+        "@stylistic/indent": [
+          "error",
+          2,
+          {
+            "SwitchCase": 1,
+            "flatTernaryExpressions": false,
+            "ignoredNodes": []
+          }
+        ],
+        "@stylistic/indent-binary-ops": [
+          "error",
+          2
+        ],
+        "@stylistic/key-spacing": [
+          "error",
+          {
+            "afterColon": true,
+            "beforeColon": false
+          }
+        ],
+        "@stylistic/keyword-spacing": [
+          "error",
+          {
+            "before": true,
+            "after": true,
+            "overrides": {}
+          }
+        ],
+        "@stylistic/lines-between-class-members": [
+          "error",
+          "always",
+          {
+            "exceptAfterOverload": true,
+            "exceptAfterSingleLine": true
+          }
+        ],
+        "@stylistic/max-statements-per-line": [
+          "error",
+          {
+            "max": 1
+          }
+        ],
+        "@stylistic/member-delimiter-style": [
+          "error",
+          {
+            "multiline": {
+              "delimiter": "none",
+              "requireLast": false
+            },
+            "singleline": {
+              "delimiter": "comma",
+              "requireLast": false
+            },
+            "multilineDetection": "brackets",
+            "overrides": {
+              "interface": {
+                "multiline": {
+                  "delimiter": "none",
+                  "requireLast": false
+                }
+              }
+            }
+          }
+        ],
+        "@stylistic/multiline-ternary": [
+          "error",
+          "always-multiline"
+        ],
+        "@stylistic/new-parens": [
+          "error",
+          "always"
+        ],
+        "@stylistic/no-extra-parens": [
+          "error",
+          "functions"
+        ],
+        "@stylistic/no-floating-decimal": [
+          "error"
+        ],
+        "@stylistic/no-mixed-operators": [
+          "error",
+          {
+            "groups": [
+              [
+                "==",
+                "!=",
+                "===",
+                "!==",
+                ">",
+                ">=",
+                "<",
+                "<="
+              ],
+              [
+                "&&",
+                "||"
+              ],
+              [
+                "in",
+                "instanceof"
+              ]
+            ],
+            "allowSamePrecedence": true
+          }
+        ],
+        "@stylistic/no-mixed-spaces-and-tabs": [
+          "error",
+          false
+        ],
+        "@stylistic/no-multi-spaces": [
+          "error",
+          {
+            "exceptions": {
+              "Property": true,
+              "ImportAttribute": true
+            },
+            "ignoreEOLComments": false,
+            "includeTabs": true
+          }
+        ],
+        "@stylistic/no-multiple-empty-lines": [
+          "error",
+          {
+            "max": 2,
+            "maxEOF": 0
+          }
+        ],
+        "@stylistic/no-tabs": [
+          "off",
+          {
+            "allowIndentationTabs": false
+          }
+        ],
+        "@stylistic/no-trailing-spaces": [
+          "error",
+          {
+            "skipBlankLines": false,
+            "ignoreComments": false
+          }
+        ],
+        "@stylistic/no-whitespace-before-property": [
+          "error"
+        ],
+        "@stylistic/object-curly-spacing": [
+          "error",
+          "always"
+        ],
+        "@stylistic/operator-linebreak": [
+          "error",
+          "after",
+          {
+            "overrides": {
+              "?": "before",
+              "|": "before",
+              ":": "before",
+              "||": "before",
+              "&&": "before"
+            }
+          }
+        ],
+        "@stylistic/padded-blocks": [
+          "error",
+          {
+            "blocks": "never",
+            "classes": "never",
+            "switches": "never"
+          },
+          {
+            "allowSingleLineBlocks": false
+          }
+        ],
+        "@stylistic/quote-props": [
+          "error",
+          "as-needed"
+        ],
+        "@stylistic/quotes": [
+          "error",
+          "single",
+          {
+            "allowTemplateLiterals": "never",
+            "avoidEscape": false,
+            "ignoreStringLiterals": false
+          }
+        ],
+        "@stylistic/rest-spread-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/semi": [
+          "error",
+          "always",
+          {
+            "omitLastInOneLineBlock": true,
+            "omitLastInOneLineClassBody": true
+          }
+        ],
+        "@stylistic/semi-spacing": [
+          "error",
+          {
+            "before": false,
+            "after": true
+          }
+        ],
+        "@stylistic/space-before-blocks": [
+          "error",
+          "always"
+        ],
+        "@stylistic/space-before-function-paren": [
+          "error",
+          {
+            "anonymous": "always",
+            "named": "never",
+            "asyncArrow": "always"
+          }
+        ],
+        "@stylistic/space-in-parens": [
+          "error",
+          "never"
+        ],
+        "@stylistic/space-infix-ops": [
+          "error",
+          {
+            "int32Hint": false,
+            "ignoreTypes": false
+          }
+        ],
+        "@stylistic/space-unary-ops": [
+          "error",
+          {
+            "words": true,
+            "nonwords": false
+          }
+        ],
+        "@stylistic/spaced-comment": [
+          "error",
+          "always",
+          {
+            "block": {
+              "balanced": true,
+              "exceptions": [
+                "*"
+              ],
+              "markers": [
+                "!"
+              ]
+            },
+            "line": {
+              "exceptions": [
+                "/",
+                "#"
+              ],
+              "markers": [
+                "/"
+              ]
+            }
+          }
+        ],
+        "@stylistic/template-curly-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/template-tag-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/type-annotation-spacing": [
+          "error",
+          {}
+        ],
+        "@stylistic/type-generic-spacing": [
+          "error"
+        ],
+        "@stylistic/type-named-tuple-spacing": [
+          "error"
+        ],
+        "@stylistic/wrap-iife": [
+          "error",
+          "any",
+          {
+            "functionPrototypeMethods": true
+          }
+        ],
+        "@stylistic/yield-star-spacing": [
+          "error",
+          {
+            "after": true,
+            "before": false
+          }
+        ],
+        "@stylistic/jsx-closing-bracket-location": [
+          "error",
+          "tag-aligned"
+        ],
+        "@stylistic/jsx-closing-tag-location": [
+          "error",
+          "tag-aligned"
+        ],
+        "@stylistic/jsx-curly-brace-presence": [
+          "error",
+          {
+            "props": "never",
+            "children": "never",
+            "propElementValues": "always"
+          }
+        ],
+        "@stylistic/jsx-curly-newline": [
+          "error",
+          "consistent"
+        ],
+        "@stylistic/jsx-curly-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/jsx-equals-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/jsx-first-prop-new-line": [
+          "error",
+          "multiline-multiprop"
+        ],
+        "@stylistic/jsx-function-call-newline": [
+          "error",
+          "multiline"
+        ],
+        "@stylistic/jsx-indent-props": [
+          "error",
+          2
+        ],
+        "@stylistic/jsx-max-props-per-line": [
+          "error",
+          {
+            "maximum": 1,
+            "when": "multiline"
+          }
+        ],
+        "@stylistic/jsx-one-expression-per-line": [
+          "error",
+          {
+            "allow": "single-child"
+          }
+        ],
+        "@stylistic/jsx-quotes": [
+          "error",
+          "prefer-double"
+        ],
+        "@stylistic/jsx-tag-spacing": [
+          "error",
+          {
+            "closingSlash": "never",
+            "beforeSelfClosing": "always",
+            "afterOpening": "never",
+            "beforeClosing": "never"
+          }
+        ],
+        "@stylistic/jsx-wrap-multilines": [
+          "error",
+          {
+            "declaration": "parens-new-line",
+            "assignment": "parens-new-line",
+            "return": "parens-new-line",
+            "arrow": "parens-new-line",
+            "condition": "parens-new-line",
+            "logical": "parens-new-line",
+            "prop": "parens-new-line",
+            "propertyValue": "parens-new-line"
+          }
+        ],
+        "@stylistic/function-call-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/object-curly-newline": [
+          "error",
+          {
+            "multiline": true,
+            "minProperties": 4,
+            "consistent": true
+          }
+        ],
+        "@stylistic/object-property-newline": [
+          "error",
+          {
+            "allowAllPropertiesOnSameLine": true
+          }
+        ],
+        "@stylistic/one-var-declaration-per-line": [
+          "error",
+          "initializations"
+        ],
+        "check-file/filename-naming-convention": [
+          "error",
+          {
+            "**/*": "KEBAB_CASE"
+          },
+          {
+            "ignoreMiddleExtensions": true
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/**/*.{js,mjs,cjs,jsx}"
+      ],
+      "rules": {
+        "@stylistic/function-call-spacing": [
+          "error",
+          "never"
+        ],
+        "@stylistic/space-before-function-paren": [
+          "error",
+          {
+            "anonymous": "always",
+            "named": "never",
+            "asyncArrow": "always"
+          }
+        ],
+        "@stylistic/space-in-parens": [
+          "error",
+          "never"
+        ],
+        "@stylistic/no-mixed-spaces-and-tabs": [
+          "error",
+          false
+        ],
+        "@stylistic/object-curly-spacing": [
+          "error",
+          "always"
+        ],
+        "@stylistic/no-whitespace-before-property": [
+          "error"
+        ],
+        "@stylistic/no-multi-spaces": [
+          "error",
+          {
+            "exceptions": {
+              "Property": true,
+              "ImportAttribute": true
+            },
+            "ignoreEOLComments": false,
+            "includeTabs": true
+          }
+        ],
+        "@stylistic/type-generic-spacing": [
+          "error"
+        ],
+        "@stylistic/semi": [
+          "error",
+          "always",
+          {
+            "omitLastInOneLineBlock": true,
+            "omitLastInOneLineClassBody": true
+          }
+        ],
+        "@stylistic/indent": [
+          "error",
+          2,
+          {
+            "SwitchCase": 1,
+            "flatTernaryExpressions": false,
+            "ignoredNodes": []
+          }
+        ],
+        "@stylistic/comma-dangle": [
+          "error",
+          "always-multiline"
+        ],
+        "@stylistic/object-curly-newline": [
+          "error",
+          {
+            "multiline": true,
+            "minProperties": 4,
+            "consistent": true
+          }
+        ],
+        "@stylistic/object-property-newline": [
+          "error",
+          {
+            "allowAllPropertiesOnSameLine": true
+          }
+        ],
+        "@stylistic/quotes": [
+          "error",
+          "single",
+          {
+            "allowTemplateLiterals": "never",
+            "avoidEscape": false,
+            "ignoreStringLiterals": false
+          }
+        ],
+        "@stylistic/quote-props": [
+          "error",
+          "as-needed"
+        ],
+        "@stylistic/new-parens": [
+          "error",
+          "always"
+        ],
+        "@stylistic/brace-style": [
+          "error",
+          "stroustrup",
+          {
+            "allowSingleLine": true
+          }
+        ],
+        "@stylistic/multiline-ternary": [
+          "error",
+          "always-multiline"
+        ],
+        "@stylistic/no-mixed-operators": [
+          "error",
+          {
+            "groups": [
+              [
+                "+",
+                "-",
+                "*",
+                "/",
+                "%",
+                "**"
+              ],
+              [
+                "&",
+                "|",
+                "^",
+                "~",
+                "<<",
+                ">>",
+                ">>>"
+              ],
+              [
+                "==",
+                "!=",
+                "===",
+                "!==",
+                ">",
+                ">=",
+                "<",
+                "<="
+              ],
+              [
+                "&&",
+                "||"
+              ],
+              [
+                "in",
+                "instanceof"
+              ]
+            ],
+            "allowSamePrecedence": true
+          }
+        ],
+        "@stylistic/operator-linebreak": [
+          "error",
+          "after",
+          {
+            "overrides": {
+              "?": "before",
+              "|": "before",
+              ":": "before",
+              "||": "before",
+              "&&": "before"
+            }
+          }
+        ],
+        "@stylistic/dot-location": [
+          "error",
+          "property"
+        ],
+        "@stylistic/no-multiple-empty-lines": [
+          "error",
+          {
+            "max": 2,
+            "maxEOF": 0
+          }
+        ],
+        "@stylistic/no-floating-decimal": [
+          "error"
+        ],
+        "@stylistic/no-tabs": [
+          "off",
+          {
+            "allowIndentationTabs": false
+          }
+        ],
+        "@stylistic/max-statements-per-line": [
+          "error",
+          {
+            "max": 1
+          }
+        ],
+        "@stylistic/one-var-declaration-per-line": [
+          "error",
+          "initializations"
+        ],
+        "check-file/filename-naming-convention": [
+          "error",
+          {
+            "**/*": "KEBAB_CASE"
+          },
+          {
+            "ignoreMiddleExtensions": true
+          }
+        ]
+      }
+    }
+  ]
+}

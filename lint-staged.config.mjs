@@ -11,24 +11,33 @@ function quoteFiles(files) {
   return files.map((file) => JSON.stringify(file)).join(' ');
 }
 
-function createEslintCommand({ cwd, files }) {
+function createLintCommands({ cwd, files }) {
   if (files.length === 0) {
     return [];
   }
 
-  return [
+  const commands = [];
+  const fastFiles = files.filter((file) => /\.[cm]?[jt]s$/.test(file));
+
+  if (fastFiles.length > 0) {
+    commands.push(`pnpm --dir ${cwd} exec oxlint --fix ${quoteFiles(fastFiles)}`);
+  }
+
+  commands.push(
     `pnpm --dir ${cwd} exec eslint --fix --no-warn-ignored ${quoteFiles(files)}`,
-  ];
+  );
+
+  return commands;
 }
 
 export default {
   'apps/storefront/**/*.{js,ts,vue}': (files) =>
-    createEslintCommand({
+    createLintCommands({
       cwd: 'apps/storefront',
       files: toRelativeFiles(files, storefrontPrefix),
     }),
   'apps/seller/**/*.{js,ts,vue}': (files) =>
-    createEslintCommand({
+    createLintCommands({
       cwd: 'apps/seller',
       files: toRelativeFiles(files, sellerPrefix),
     }),

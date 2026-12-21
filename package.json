@@ -42,6 +42,7 @@
     "check:seller": "pnpm --filter @arc/seller check",
     "check:admin": "pnpm --filter @arc/admin check",
     "lint": "pnpm lint:packages && turbo lint --filter=@arc/seller --filter=@arc/admin --filter=@arc/storefront",
+    "lint:fast": "oxlint packages apps",
     "lint:fix": "pnpm lint:packages:fix && turbo lint:fix --filter=@arc/seller --filter=@arc/admin --filter=@arc/storefront",
     "lint:storefront": "pnpm --filter @arc/storefront lint",
     "lint:seller": "pnpm --filter @arc/seller lint",
@@ -49,8 +50,8 @@
     "lint:fix:storefront": "pnpm --filter @arc/storefront lint:fix",
     "lint:fix:seller": "pnpm --filter @arc/seller lint:fix",
     "lint:fix:admin": "pnpm --filter @arc/admin lint:fix",
-    "lint:packages": "eslint --cache --no-warn-ignored \"packages/**/*.{js,ts,vue}\"",
-    "lint:packages:fix": "eslint --cache --fix --no-warn-ignored \"packages/**/*.{js,ts,vue}\""
+    "lint:packages": "node ./scripts/lint-packages.mjs",
+    "lint:packages:fix": "oxlint --fix packages && eslint --cache --fix --no-warn-ignored \"packages/**/*.{js,ts,vue}\""
   },
   "author": {
     "name": "Hau Tran",
@@ -65,6 +66,7 @@
     "@nuxt/image": "^2.2.1",
     "@nuxt/test-utils": "4.3.4",
     "@nuxtjs/color-mode": "^3.5.2",
+    "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "5.1.0",
     "@vue/devtools-api": "^8.2.1",
@@ -72,6 +74,7 @@
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "^15.0.0",
     "eslint": "^10.8.1",
+    "eslint-plugin-check-file": "3.3.2",
     "eslint-plugin-tailwindcss": "^3.18.2",
     "eslint-plugin-vue": "^10.10.0",
     "h3": "1.15.11",
@@ -80,6 +83,7 @@
     "lint-staged": "^15.2.0",
     "nuxt-security": "2.7.0",
     "openapi-typescript": "6.7.6",
+    "oxlint": "1.98.0",
     "tailwindcss": "3.4.19",
     "turbo": "^2.9.18",
     "typescript": "^5.9.3",
