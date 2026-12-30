@@ -3,6 +3,7 @@ import AppSplash from '@arc/ui/shells/app-splash.vue'
 import BackendWakeUpOverlay from '@arc/ui/shells/backend-wake-up-overlay.vue'
 
 const { status, isUnknown, isPending, isError, isReady, waitForBackend } = useBackendStatus()
+const queryClient = useQueryClient()
 
 const shouldShowBackendOverlay = computed(() => !isUnknown.value && (isPending.value || isError.value))
 
@@ -22,6 +23,14 @@ if (import.meta.client) {
         return
       }
 
+      // SSR-hydrated queries can settle in `error` while the backend is cold;
+      // `refreshNuxtData` only covers Nuxt's own `useAsyncData` keys, so refetch
+      // active errored TanStack queries once the backend answers. Healthy queries
+      // are left alone to avoid doubling every load.
+      void queryClient.refetchQueries({
+        type: 'active',
+        predicate: query => query.state.status === 'error',
+      })
       void refreshNuxtData()
     },
   )

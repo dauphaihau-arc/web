@@ -73,7 +73,12 @@ const RECOVERABLE_AUTH_ERROR_CODES: Record<string, true> = {
   ACCESS_TOKEN_MISSING: true,
 }
 
+const SERVER_TRANSPORT_TIMEOUT_MS = 5000
+
 export function createApiClient(config: CreateApiClientConfig) {
+  // One shared client; only transport policy diverges between SSR and browser.
+  const isServer = typeof window === 'undefined'
+
   const resolveHeaders = (
     options?: NitroFetchOptions<NitroFetchRequest>,
   ) => {
@@ -123,6 +128,13 @@ export function createApiClient(config: CreateApiClientConfig) {
       headers,
     } as NitroFetchOptions<R>
 
+    // Server transports cannot rely on a browser wake-up retry loop, so keep
+    // each request bounded and single-attempt unless the caller opts otherwise.
+    if (isServer) {
+      fetchOptions.timeout ??= SERVER_TRANSPORT_TIMEOUT_MS
+      fetchOptions.retry ??= 0
+    }
+
     if (config.shouldRetryTransport && !config.shouldRetryTransport(requestUrl)) {
       fetchOptions.retry = 0
     }
@@ -140,6 +152,12 @@ export function createApiClient(config: CreateApiClientConfig) {
     }
     catch (error) {
       config.onRequestError?.(error)
+
+      // The server has no splash to wait behind and must not block a request
+      // on a wake-up probe; surface the failure immediately.
+      if (isServer) {
+        throw error
+      }
 
       if (
         !behavior?.retryOnWakeUp

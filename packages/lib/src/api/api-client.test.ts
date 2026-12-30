@@ -205,3 +205,78 @@ describe('browser refresh single-flight', () => {
     expect(countRefreshCalls()).toBe(2);
   });
 });
+
+describe('wake-up recovery and server transport bounds', () => {
+  it('skips wake-up recovery on the server and rethrows immediately', async () => {
+    const wakeError = { status: 503 };
+    fetchMock.mockRejectedValueOnce(wakeError);
+    const markWaking = vi.fn();
+    const waitForBackend = vi.fn(async () => true);
+    const onRequestError = vi.fn();
+    const client = createApiClient({
+      getBaseURL: () => '/v1',
+      isWakeUpError: () => true,
+      lifecycle: { markWaking, waitForBackend },
+      onRequestError,
+    });
+
+    await expect(client.get('/orders')).rejects.toBe(wakeError);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(markWaking).not.toHaveBeenCalled();
+    expect(waitForBackend).not.toHaveBeenCalled();
+    expect(onRequestError).toHaveBeenCalledWith(wakeError);
+  });
+
+  it('still recovers from a wake-up error in the browser', async () => {
+    vi.stubGlobal('window', {});
+    const wakeError = { status: 503 };
+    fetchMock
+      .mockRejectedValueOnce(wakeError)
+      .mockResolvedValueOnce({ ok: true });
+    const markWaking = vi.fn();
+    const waitForBackend = vi.fn(async () => true);
+    const client = createApiClient({
+      getBaseURL: () => '/v1',
+      isWakeUpError: () => true,
+      lifecycle: { markWaking, waitForBackend },
+    });
+
+    await expect(client.get('/orders')).resolves.toEqual({ ok: true });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(markWaking).toHaveBeenCalledTimes(1);
+    expect(waitForBackend).toHaveBeenCalledTimes(1);
+  });
+
+  it('bounds server transport to a single attempt with a default timeout', async () => {
+    fetchMock.mockResolvedValueOnce({ ok: true });
+    const client = createClient();
+
+    await expect(client.get('/orders')).resolves.toEqual({ ok: true });
+
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ timeout: 5000, retry: 0 });
+  });
+
+  it('preserves explicit server timeout and retry options', async () => {
+    fetchMock.mockResolvedValueOnce({ ok: true });
+    const client = createClient();
+
+    await expect(client.get('/orders', undefined, { timeout: 1200, retry: 2 }))
+      .resolves.toEqual({ ok: true });
+
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ timeout: 1200, retry: 2 });
+  });
+
+  it('leaves browser transport defaults untouched', async () => {
+    vi.stubGlobal('window', {});
+    fetchMock.mockResolvedValueOnce({ ok: true });
+    const client = createClient();
+
+    await expect(client.get('/orders')).resolves.toEqual({ ok: true });
+
+    const options = fetchMock.mock.calls[0]?.[1] as Record<string, unknown>;
+    expect(options.timeout).toBeUndefined();
+    expect(options.retry).toBeUndefined();
+  });
+});

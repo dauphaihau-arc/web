@@ -15,9 +15,12 @@ export type UseBackendStatusOptions = {
 // orchestrator concern and is never called from a page.
 const DEFAULT_READY_PATH = '/health/live'
 const DEFAULT_PING_TIMEOUT_MS = 2500
-const DEFAULT_RETRY_DELAYS_MS = [1000, 2000, 4000]
+const WAKE_UP_DEADLINE_MS = 90_000
+const DEFAULT_RETRY_DELAY_MS = 2000
+const AUTO_RETRY_DELAY_MS = 5000
 
 const wakeUpPromises = new Map<string, Promise<boolean>>()
+const autoRetryTimers = new Map<string, ReturnType<typeof setTimeout>>()
 
 function sleep(ms: number) {
   return new Promise(resolve => setTimeout(resolve, ms))
@@ -25,6 +28,15 @@ function sleep(ms: number) {
 
 function joinURL(baseURL: string, path: string) {
   return `${baseURL.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`
+}
+
+function clearAutoRetryTimer(stateKey: string) {
+  const timer = autoRetryTimers.get(stateKey)
+
+  if (timer !== undefined) {
+    clearTimeout(timer)
+    autoRetryTimers.delete(stateKey)
+  }
 }
 
 export function useBackendStatus(options: UseBackendStatusOptions = {}) {
@@ -37,7 +49,17 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
   const isReady = computed(() => status.value === 'ready')
 
   const setStatus = (nextStatus: BackendStatus) => {
+    if (nextStatus === 'ready') {
+      clearAutoRetryTimer(stateKey)
+    }
+
     status.value = nextStatus
+
+    // SSR keeps `unknown` on failures (markWaking/waitForBackend are client-only),
+    // but a settled SSR probe still marks the app ready for this render.
+    if (typeof window !== 'undefined' && nextStatus === 'error') {
+      scheduleAutoRetry()
+    }
   }
 
   const markReady = () => {
@@ -45,7 +67,11 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
   }
 
   const markWaking = () => {
-    if (status.value !== 'ready' && status.value !== 'error') {
+    if (typeof window === 'undefined') {
+      return
+    }
+
+    if (status.value !== 'ready') {
       setStatus('waking')
     }
   }
@@ -62,10 +88,30 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
     })
   }
 
-  const waitForBackend = async (waitOptions?: { force?: boolean }) => {
-    if (status.value === 'error' && !waitOptions?.force) {
+  let waitForBackend: (waitOptions?: { force?: boolean }) => Promise<boolean>
+
+  const scheduleAutoRetry = () => {
+    if (typeof window === 'undefined' || autoRetryTimers.has(stateKey)) {
+      return
+    }
+
+    const timer = setTimeout(() => {
+      autoRetryTimers.delete(stateKey)
+
+      if (status.value === 'error') {
+        void waitForBackend()
+      }
+    }, AUTO_RETRY_DELAY_MS)
+
+    autoRetryTimers.set(stateKey, timer)
+  }
+
+  waitForBackend = async (waitOptions?: { force?: boolean }) => {
+    if (typeof window === 'undefined') {
       return false
     }
+
+    clearAutoRetryTimer(stateKey)
 
     const activeWakeUpPromise = wakeUpPromises.get(stateKey)
 
@@ -75,13 +121,14 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
 
     const wakeUpPromise = (async () => {
       const shouldKeepSplashDuringInitialCheck = status.value === 'unknown' && !waitOptions?.force
-      const retryDelaysMs = options.retryDelaysMs ?? DEFAULT_RETRY_DELAYS_MS
+      const retryDelayMs = options.retryDelaysMs?.[0] ?? DEFAULT_RETRY_DELAY_MS
+      const deadline = Date.now() + WAKE_UP_DEADLINE_MS
 
-      for (let attempt = 0; attempt < retryDelaysMs.length; attempt += 1) {
-        if (attempt === 0 && !shouldKeepSplashDuringInitialCheck) {
-          setStatus('checking')
-        }
+      if (!shouldKeepSplashDuringInitialCheck) {
+        setStatus('checking')
+      }
 
+      for (;;) {
         try {
           await pingBackend()
           markReady()
@@ -90,17 +137,21 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
         catch {
           setStatus('waking')
 
-          if (attempt === retryDelaysMs.length - 1) {
+          const remainingMs = deadline - Date.now()
+
+          if (remainingMs <= 0) {
             setStatus('error')
             return false
           }
 
-          await sleep(retryDelaysMs[attempt])
+          await sleep(Math.min(retryDelayMs, remainingMs))
+
+          if (Date.now() >= deadline) {
+            setStatus('error')
+            return false
+          }
         }
       }
-
-      setStatus('error')
-      return false
     })()
 
     wakeUpPromises.set(stateKey, wakeUpPromise)
@@ -111,6 +162,10 @@ export function useBackendStatus(options: UseBackendStatusOptions = {}) {
     finally {
       wakeUpPromises.delete(stateKey)
     }
+  }
+
+  if (typeof window !== 'undefined' && status.value === 'error') {
+    scheduleAutoRetry()
   }
 
   return {
