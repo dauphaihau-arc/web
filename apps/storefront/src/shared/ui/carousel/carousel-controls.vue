@@ -14,7 +14,9 @@ const emit = defineEmits<{
   next: []
 }>()
 
-const buttonClass = 'pointer-events-auto absolute top-1/2 z-10 hidden rounded-full bg-white text-text shadow-sm ring-1 ring-black/5 transition-all hover:bg-white hover:text-text hover:shadow-md active:scale-95 md:flex'
+// Kept at z-0: above the row's cards (later in DOM at the same level) but
+// below the fixed header (z-[3]) and its overlay (z-[1]).
+const buttonClass = 'pointer-events-auto absolute top-1/2 z-0 hidden rounded-full bg-white text-text shadow-sm ring-1 ring-black/5 transition-all hover:bg-white hover:text-text hover:shadow-md active:scale-95 md:flex'
 </script>
 
 <template>
