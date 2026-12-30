@@ -24,7 +24,7 @@ export default defineNuxtRouteMiddleware(async () => {
       return;
     }
     catch (error) {
-      if (isBackendWakeUpError(error)) {
+      if (isBackendWakeUpError(error) && import.meta.client) {
         void refetch();
       }
 
